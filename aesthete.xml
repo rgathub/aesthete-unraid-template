@@ -14,7 +14,7 @@ GPU encoding: for Intel or AMD set the GPU device below to /dev/dri. For NVIDIA 
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/aesthete.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/aesthete.png</Icon>
-  <ExtraParams>--tmpfs /tmp/hls:mode=1777,size=64m</ExtraParams>
+  <ExtraParams/>
   <PostArgs/>
   <Config Name="WebUI / stream port" Target="8080" Default="8080" Mode="tcp" Description="Port for the player page and the HLS stream." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Media folder" Target="/media" Default="" Mode="ro" Description="Share with your pictures and videos, mounted read-only, e.g. /mnt/user/media." Type="Path" Display="always" Required="true" Mask="false"/>
@@ -30,5 +30,6 @@ GPU encoding: for Intel or AMD set the GPU device below to /dev/dri. For NVIDIA 
   <Config Name="Frame rate" Target="FPS" Default="30" Mode="" Description="Output frames per second." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
   <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin. Also add --runtime=nvidia to Extra Parameters." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="NVIDIA driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="NVIDIA only." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
+  <Config Name="Segment folder" Target="HLS_DIR" Default="/dev/shm/hls" Mode="" Description="Where the live segments are kept. The default is RAM (about 10 MB). Set /tmp/hls to use disk instead." Type="Variable" Display="advanced" Required="false" Mask="false">/dev/shm/hls</Config>
   <Config Name="Log level" Target="RUST_LOG" Default="info|warn|debug" Mode="" Description="Container log detail." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
 </Container>
