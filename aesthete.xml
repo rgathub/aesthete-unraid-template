@@ -12,8 +12,8 @@ Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in 
 GPU encoding: for Intel or AMD set the GPU device below to /dev/dri. For NVIDIA (Nvidia Driver plugin) add --runtime=nvidia to Extra Parameters and fill in the NVIDIA variables. Without a GPU it falls back to software encoding, which is best-effort.</Overview>
   <Category>MediaServer:Photos MediaServer:Video</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/rgathub/unraid-templates/main/aesthete.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/rgathub/unraid-templates/main/images/aesthete.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/aesthete.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/aesthete.png</Icon>
   <ExtraParams>--tmpfs /tmp/hls:mode=1777,size=64m</ExtraParams>
   <PostArgs/>
   <Config Name="WebUI / stream port" Target="8080" Default="8080" Mode="tcp" Description="Port for the player page and the HLS stream." Type="Port" Display="always" Required="true" Mask="false">8080</Config>

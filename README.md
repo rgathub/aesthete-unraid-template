@@ -1,6 +1,6 @@
-# Unraid templates
+# aesthete Unraid template
 
-Docker templates for Unraid's Community Applications.
+The Docker template for installing [aesthete](https://github.com/rgathub/aesthete) from Unraid's Community Applications.
 
 | App | Template | Project |
 |-----|----------|---------|
