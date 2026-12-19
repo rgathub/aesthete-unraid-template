@@ -10,6 +10,11 @@
   <Overview>aesthete plays one slideshow of your pictures and videos, with sound, and streams it live over HLS to every screen on your network: smart TVs, browsers, Raspberry Pi, Fire TV and Google TV. Screens only watch; nothing can be controlled from them.[br][br]
 Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in VLC or mpv.[br][br]
 GPU encoding: Intel or AMD graphics are used through /dev/dri, set by default. For NVIDIA (Nvidia Driver plugin) add --runtime=nvidia to Extra Parameters and fill in the NVIDIA variables. Without a GPU it falls back to software encoding, which is best-effort.</Overview>
+  <Changes>
+### 0.5.0 (2026-12-19)
+- Mute and full screen buttons at the bottom right of the browser page, in place of the "Click or tap to unmute" overlay. They fade out after 3 seconds.
+- Pictures show as large as fits on screens that are not widescreen, such as a phone held upright. A caption beside the picture can be cut off there.
+  </Changes>
   <Category>MediaServer:Photos MediaServer:Video</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/aesthete.xml</TemplateURL>
