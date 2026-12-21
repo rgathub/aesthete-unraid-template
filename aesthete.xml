@@ -11,6 +11,12 @@
 Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in VLC or mpv.[br][br]
 GPU encoding: Intel or AMD graphics are used through /dev/dri, set by default. For NVIDIA (Nvidia Driver plugin) add --runtime=nvidia to Extra Parameters and fill in the NVIDIA variables. Without a GPU it falls back to software encoding, which is best-effort.</Overview>
   <Changes>
+### 0.6.0 (2026-12-21)
+- Security hardening of the built-in web server: slow or oversized requests are cut off, malformed requests get an error, and one device can hold at most half of the 128 connections, so a single client can no longer block every screen.
+- Very large videos and phone (HEIC) photos are skipped instead of using too much memory; the limit is 100 megapixels, as for pictures.
+- The player page only runs its own scripts (Content-Security-Policy).
+- The image is built from pinned sources.
+
 ### 0.5.0 (2026-12-19)
 - Mute and full screen buttons at the bottom right of the browser page, in place of the "Click or tap to unmute" overlay. They fade out after 3 seconds.
 - Pictures show as large as fits on screens that are not widescreen, such as a phone held upright. A caption beside the picture can be cut off there.
@@ -30,10 +36,10 @@ GPU encoding: Intel or AMD graphics are used through /dev/dri, set by default. F
   <Config Name="Sort order" Target="SORT" Default="name|mtime|none" Mode="" Description="Order when not shuffling: name (natural, 2 before 10), mtime or none." Type="Variable" Display="always" Required="false" Mask="false">name</Config>
   <Config Name="Mute" Target="MUTE" Default="0|1" Mode="" Description="1 replaces all sound with silence." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
   <Config Name="Caption" Target="CAPTION" Default="" Mode="" Description="Optional caption burned into the picture. Codes: %n file name, %f full path, %u position, %l item count, %w/%h size, %% a percent sign. Example: %n (%u/%l)" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="Encoder" Target="ENCODER" Default="auto|vaapi|nvenc|software" Mode="" Description="auto tries NVIDIA, then Intel/AMD, then software." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
+  <Config Name="Encoder" Target="ENCODER" Default="auto|vaapi|nvenc|software" Mode="" Description="auto tries integrated Intel/AMD graphics, then NVIDIA, then a dedicated Intel/AMD card, then software." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
   <Config Name="GPU selection" Target="GPU" Default="" Mode="" Description="Pin one GPU: a render node such as /dev/dri/renderD129 (Intel/AMD) or an index such as 1 (NVIDIA). Empty picks automatically." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Resolution" Target="RESOLUTION" Default="1920x1080" Mode="" Description="Output size WIDTHxHEIGHT, both even." Type="Variable" Display="advanced" Required="false" Mask="false">1920x1080</Config>
-  <Config Name="Frame rate" Target="FPS" Default="30" Mode="" Description="Output frames per second." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
+  <Config Name="Frame rate" Target="FPS" Default="30" Mode="" Description="Output frames per second (1 to 240)." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
   <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin. Also add --runtime=nvidia to Extra Parameters." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="NVIDIA driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="NVIDIA only." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="Segment folder" Target="HLS_DIR" Default="/dev/shm/hls" Mode="" Description="Where the live segments are kept. The default is RAM (about 10 MB). Set /tmp/hls to use disk instead." Type="Variable" Display="advanced" Required="false" Mask="false">/dev/shm/hls</Config>
