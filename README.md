@@ -9,6 +9,7 @@ The Docker templates for installing [aesthete](https://github.com/rgathub/aesthe
 
 To try a template before it is in Community Applications, copy it to
 `/boot/config/plugins/dockerMan/templates-user/my-<name>.xml` on the server, then pick it
-under Docker → Add Container → Template.
+under Docker → Add Container → Template. The GPU choice appears only in Community Applications;
+here, copy the GPU's options from the template's `<ExtraParams>` into *Extra Parameters*.
 
 The comic pages in PanelGlide's screenshots are by Winsor McCay (1905 to 1907), in the public domain, from Wikimedia Commons.
