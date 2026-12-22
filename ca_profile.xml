@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <CommunityApplications>
-  <Profile>Unraid template for aesthete, which plays one shared slideshow of your pictures and videos and streams it live to every screen on your network.</Profile>
+  <Profile>Developer of aesthete and PanelGlide, open-source apps to run on your own server. Questions and bug reports are welcome on GitHub.</Profile>
   <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/aesthete.png</Icon>
   <WebPage>https://github.com/rgathub/aesthete-unraid-template</WebPage>
 </CommunityApplications>

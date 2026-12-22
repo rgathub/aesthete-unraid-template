@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>panelglide</Name>
+  <Repository>ghcr.io/rgathub/panelglide:latest</Repository>
+  <DefaultTagDescription>CPU only. Works on every server</DefaultTagDescription>
+  <Branch>
+    <Tag>intel</Tag>
+    <TagDescription>Intel GPU, to find panels faster</TagDescription>
+    <Repository>ghcr.io/rgathub/panelglide:latest</Repository>
+    <ExtraParams>--user 99:100 --restart=unless-stopped --device=/dev/dri --group-add=18</ExtraParams>
+  </Branch>
+  <Branch>
+    <Tag>cuda</Tag>
+    <TagDescription>NVIDIA GPU, to find panels faster. Needs the Nvidia Driver plugin</TagDescription>
+    <ExtraParams>--user 99:100 --restart=unless-stopped --runtime=nvidia</ExtraParams>
+  </Branch>
+  <Registry>https://github.com/rgathub/panelglide/pkgs/container/panelglide</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/rgathub/panelglide/issues</Support>
+  <Project>https://github.com/rgathub/panelglide</Project>
+  <ReadMe>https://github.com/rgathub/panelglide#unraid</ReadMe>
+  <License>MIT</License>
+  <Overview>PanelGlide is a comic reader for your browser that moves from panel to panel, on a computer or a phone. It reads CBZ and CBR files, and never changes them.
+
+Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
+
+It also has series, collections, bookmarks, offline reading (over https), reading stats, and several users who see only what you allow by tag and age rating.
+
+First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
+  <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
+  <Changes>
+### 1.0.0 (2026-12-22)
+- The first release in Community Applications.
+  </Changes>
+  <Category>MediaApp:Books MediaServer:Books</Category>
+  <ExtraSearchTerms>comics comic manga cbz cbr reader guided view panels</ExtraSearchTerms>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/panelglide.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/panelglide.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/panelglide-panel.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/panelglide-home.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/panelglide-comic.png</Screenshot>
+  <ExtraParams>--user 99:100 --restart=unless-stopped</ExtraParams>
+  <PostArgs/>
+  <Config Name="Web page port" Target="8080" Default="8084" Mode="tcp" Description="Port for the reader's web page." Type="Port" Display="always" Required="true" Mask="false">8084</Config>
+  <Config Name="Comics folder" Target="/comics" Default="" Mode="ro" Description="Share with your comics, such as /mnt/user/media/comics. Put them in folders in it: each folder can be a library. Set the access mode to Read/Write to upload comics from the browser." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/panelglide" Mode="rw" Description="The database, panels and page cache. Keep it on a pool such as cache, not on the array. The two panel models go in a folder named models in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/panelglide</Config>
+  <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
+  <Config Name="Panel finder device" Target="PANELGLIDE_DEVICE" Default="auto|nvidia|intel|cpu" Mode="" Description="What finds the panels. auto uses the GPU if there is one." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
+  <Config Name="CPU threads" Target="PANELGLIDE_THREADS" Default="4" Mode="" Description="CPU threads for finding panels." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="Page cache in GB" Target="PANELGLIDE_CACHE_GB" Default="5" Mode="" Description="Limit for resized pages kept in the data folder." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
+  <Config Name="Google Books key" Target="PANELGLIDE_GOOGLE_KEY" Default="" Mode="" Description="Optional, for looking up details with Match: your free Google Books API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Comic Vine key" Target="PANELGLIDE_COMICVINE_KEY" Default="" Mode="" Description="Optional, for looking up details with Match: your free Comic Vine API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Metron user" Target="PANELGLIDE_METRON_USER" Default="" Mode="" Description="Optional, for looking up details with Match: the name of your free Metron account." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Metron password" Target="PANELGLIDE_METRON_PASSWORD" Default="" Mode="" Description="Optional, for looking up details with Match: the password of your Metron account." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
