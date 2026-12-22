@@ -2,6 +2,19 @@
 <Container version="2">
   <Name>aesthete</Name>
   <Repository>ghcr.io/rgathub/aesthete:latest</Repository>
+  <DefaultTagDescription>CPU only. Works on every server, but encoding in software is best-effort</DefaultTagDescription>
+  <Branch>
+    <Tag>intel-amd</Tag>
+    <TagDescription>Intel or AMD GPU</TagDescription>
+    <Repository>ghcr.io/rgathub/aesthete:latest</Repository>
+    <ExtraParams>--device=/dev/dri --group-add=18</ExtraParams>
+  </Branch>
+  <Branch>
+    <Tag>nvidia</Tag>
+    <TagDescription>NVIDIA GPU. Needs the Nvidia Driver plugin</TagDescription>
+    <Repository>ghcr.io/rgathub/aesthete:latest</Repository>
+    <ExtraParams>--runtime=nvidia</ExtraParams>
+  </Branch>
   <Registry>https://github.com/rgathub/aesthete/pkgs/container/aesthete</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
@@ -9,7 +22,7 @@
   <Project>https://github.com/rgathub/aesthete</Project>
   <Overview>aesthete plays one slideshow of your pictures and videos, with sound, and streams it live over HLS to every screen on your network: smart TVs, browsers, Raspberry Pi, Fire TV and Google TV. Screens only watch; nothing can be controlled from them.[br][br]
 Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in VLC or mpv.[br][br]
-GPU encoding: Intel or AMD graphics are used through /dev/dri, set by default. For NVIDIA (Nvidia Driver plugin) add --runtime=nvidia to Extra Parameters and fill in the NVIDIA variables. Without a GPU it falls back to software encoding, which is best-effort.</Overview>
+GPU encoding: choose Intel or AMD, or NVIDIA (Nvidia Driver plugin), when you install. With CPU only it encodes in software, which is best-effort.</Overview>
   <Changes>
 ### 0.6.0 (2026-12-21)
 - Security hardening of the built-in web server: slow or oversized requests are cut off, malformed requests get an error, and one device can hold at most half of the 128 connections, so a single client can no longer block every screen.
@@ -29,7 +42,6 @@ GPU encoding: Intel or AMD graphics are used through /dev/dri, set by default. F
   <PostArgs/>
   <Config Name="WebUI / stream port" Target="8080" Default="8080" Mode="tcp" Description="Port for the player page and the HLS stream." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Media folder" Target="/media" Default="" Mode="ro" Description="Share with your pictures and videos, mounted read-only, e.g. /mnt/user/media." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="GPU device (Intel/AMD)" Target="/dev/dri" Default="/dev/dri" Mode="" Description="Intel or AMD GPU for encoding. If the container will not start with a 'no such file' error, this server has no /dev/dri: clear this field (software encoding is used instead)." Type="Device" Display="always" Required="false" Mask="false">/dev/dri</Config>
   <Config Name="Seconds per picture" Target="DELAY" Default="10" Mode="" Description="How long each picture is shown (at least 1). Videos play to the end." Type="Variable" Display="always" Required="false" Mask="false">10</Config>
   <Config Name="Shuffle" Target="SHUFFLE" Default="0|1" Mode="" Description="1 shuffles the show, reshuffled on every pass." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
   <Config Name="Include sub-folders" Target="RECURSIVE" Default="1|0" Mode="" Description="1 includes sub-folders." Type="Variable" Display="always" Required="false" Mask="false">1</Config>
@@ -40,7 +52,7 @@ GPU encoding: Intel or AMD graphics are used through /dev/dri, set by default. F
   <Config Name="GPU selection" Target="GPU" Default="" Mode="" Description="Pin one GPU: a render node such as /dev/dri/renderD129 (Intel/AMD) or an index such as 1 (NVIDIA). Empty picks automatically." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Resolution" Target="RESOLUTION" Default="1920x1080" Mode="" Description="Output size WIDTHxHEIGHT, both even." Type="Variable" Display="advanced" Required="false" Mask="false">1920x1080</Config>
   <Config Name="Frame rate" Target="FPS" Default="30" Mode="" Description="Output frames per second (1 to 240)." Type="Variable" Display="advanced" Required="false" Mask="false">30</Config>
-  <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin. Also add --runtime=nvidia to Extra Parameters." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="NVIDIA driver capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="NVIDIA only." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="Segment folder" Target="HLS_DIR" Default="/dev/shm/hls" Mode="" Description="Where the live segments are kept. The default is RAM (about 10 MB). Set /tmp/hls to use disk instead." Type="Variable" Display="advanced" Required="false" Mask="false">/dev/shm/hls</Config>
   <Config Name="Log level" Target="RUST_LOG" Default="info|warn|debug" Mode="" Description="Container log detail." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
