@@ -7,7 +7,7 @@
     <Tag>intel</Tag>
     <TagDescription>Intel GPU, to find panels faster</TagDescription>
     <Repository>ghcr.io/rgathub/panelglide:latest</Repository>
-    <ExtraParams>--user 99:100 --restart=unless-stopped --device=/dev/dri</ExtraParams>
+    <ExtraParams>--user 99:100 --restart=unless-stopped --device=/dev/dri --group-add=18</ExtraParams>
   </Branch>
   <Branch>
     <Tag>cuda</Tag>
