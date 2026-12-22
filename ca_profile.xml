@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <CommunityApplications>
-  <Profile>Unraid template for aesthete, which plays one shared slideshow of your pictures and videos and streams it live to every screen on your network.</Profile>
+  <Profile>Unraid templates for aesthete, which plays one shared slideshow of your pictures and videos and streams it live to every screen on your network, and PanelGlide, a comic reader that moves from panel to panel.</Profile>
   <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/aesthete.png</Icon>
   <WebPage>https://github.com/rgathub/aesthete-unraid-template</WebPage>
 </CommunityApplications>
