@@ -26,7 +26,7 @@
 
 Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
 
-It also has series, collections, bookmarks, offline reading (over https), reading stats, and several users who see only what you allow by tag and age rating.
+It also has series, collections, bookmarks, reading comics offline (over https), reading stats, and several users who see only what you allow by tag and age rating.
 
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
@@ -41,6 +41,9 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
 ### 1.1.0 (2026-12-22)
 - Make a cover from a page or a panel.
 - See the files beside a comic, and delete supporting ones.
+
+### 1.0.1 (2026-12-22)
+- Security: a crafted ComicInfo.xml or metadata.opf can no longer use far more memory than its size.
 
 ### 1.0.0 (2026-12-22)
 - The first release in Community Applications.
