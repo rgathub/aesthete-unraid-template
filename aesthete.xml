@@ -24,6 +24,9 @@
 Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in VLC or mpv.[br][br]
 GPU encoding: choose Intel or AMD, or NVIDIA (Nvidia Driver plugin), when you install. With CPU only it encodes in software, which is best-effort.</Overview>
   <Changes>
+### 0.6.3 (2026-12-24)
+- Stopping, restarting or updating the container no longer waits for a timeout: aesthete now stops as soon as Unraid asks it to.
+
 ### 0.6.2 (2026-12-24)
 - A slow or stuck disk no longer stops the stream. The current picture stays up until the next file is ready, and a file that delivers nothing for 60 seconds is skipped.
 - New installs restart by themselves if aesthete stops. If you installed it earlier, edit the container, turn on Advanced View, add --restart=unless-stopped to Extra Parameters and click Apply.
