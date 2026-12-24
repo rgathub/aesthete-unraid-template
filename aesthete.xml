@@ -7,13 +7,13 @@
     <Tag>intel-amd</Tag>
     <TagDescription>Intel or AMD GPU</TagDescription>
     <Repository>ghcr.io/rgathub/aesthete:latest</Repository>
-    <ExtraParams>--device=/dev/dri --group-add=18</ExtraParams>
+    <ExtraParams>--restart=unless-stopped --device=/dev/dri --group-add=18</ExtraParams>
   </Branch>
   <Branch>
     <Tag>nvidia</Tag>
     <TagDescription>NVIDIA GPU. Needs the Nvidia Driver plugin</TagDescription>
     <Repository>ghcr.io/rgathub/aesthete:latest</Repository>
-    <ExtraParams>--runtime=nvidia</ExtraParams>
+    <ExtraParams>--restart=unless-stopped --runtime=nvidia</ExtraParams>
   </Branch>
   <Registry>https://github.com/rgathub/aesthete/pkgs/container/aesthete</Registry>
   <Network>bridge</Network>
@@ -24,6 +24,10 @@
 Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in VLC or mpv.[br][br]
 GPU encoding: choose Intel or AMD, or NVIDIA (Nvidia Driver plugin), when you install. With CPU only it encodes in software, which is best-effort.</Overview>
   <Changes>
+### 0.6.2 (2026-12-24)
+- A slow or stuck disk no longer stops the stream. The current picture stays up until the next file is ready, and a file that delivers nothing for 60 seconds is skipped.
+- New installs restart by themselves if aesthete stops. If you installed it earlier, edit the container, turn on Advanced View, add --restart=unless-stopped to Extra Parameters and click Apply.
+
 ### 0.6.0 (2026-12-21)
 - Security hardening of the built-in web server: slow or oversized requests are cut off, malformed requests get an error, and one device can hold at most half of the 128 connections, so a single client can no longer block every screen.
 - Very large videos and phone (HEIC) photos are skipped instead of using too much memory; the limit is 100 megapixels, as for pictures.
@@ -38,7 +42,7 @@ GPU encoding: choose Intel or AMD, or NVIDIA (Nvidia Driver plugin), when you in
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/aesthete.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/aesthete.png</Icon>
-  <ExtraParams/>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
   <PostArgs/>
   <Config Name="WebUI / stream port" Target="8080" Default="8080" Mode="tcp" Description="Port for the player page and the HLS stream." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Media folder" Target="/media" Default="" Mode="ro" Description="Share with your pictures and videos, mounted read-only, e.g. /mnt/user/media." Type="Path" Display="always" Required="true" Mask="false"/>
