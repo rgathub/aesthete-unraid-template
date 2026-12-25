@@ -26,11 +26,27 @@
 
 Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
 
-It also has series, collections, bookmarks, reading comics offline (over https), reading stats, and several users who see only what you allow by tag and age rating.
+It also has series, collections, bookmarks, star ratings, reading offline (over https), reading stats, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
 
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.5.0 (2026-12-24)
+- Read your library in other apps, such as KOReader: an OPDS catalog, and KOReader keeps your place here and there. Each app uses a key from Settings, Account.
+- A REST API for your own scripts.
+- Scroll: the pages of a comic below each other. Comic strips open this way by themselves, except on an upright phone.
+- More pages are split into panels, and one slider for each library sets how sure the panel finder must be. Comics done before 1.4.0 follow it after one Rescan in Settings, Panel finder. Those done with 1.4.0 gain the better splitting with Find panels again on their page.
+- Users you allow to fix panels can now also find the panels of a single comic, or find them again.
+
+### 1.4.0 (2026-12-24)
+- Find the panels of a single comic, or find them again.
+- Fix panels starts from the panels that were found.
+
+### 1.3.0 (2026-12-23)
+- Star ratings.
+- Books: search, highlights with notes, reading offline, and finding chapters where the contents table is missing.
+- Rescan a library, and choose how often all are scanned.
+
 ### 1.2.0 (2026-12-23)
 - Comics and books in EPUB files. Books open as text, as pages or as a scroll.
 - Two pages side by side.
@@ -49,7 +65,7 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
 - The first release in Community Applications.
   </Changes>
   <Category>MediaApp:Books MediaServer:Books</Category>
-  <ExtraSearchTerms>comics comic manga cbz cbr epub ebook books reader guided view panels</ExtraSearchTerms>
+  <ExtraSearchTerms>comics comic manga cbz cbr epub ebook books reader guided view panels opds koreader</ExtraSearchTerms>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/panelglide.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/rgathub/aesthete-unraid-template/main/images/panelglide.png</Icon>
