@@ -26,11 +26,19 @@
 
 Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
 
-It also has series, collections, bookmarks, star ratings, reading offline (over https), reading stats, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
+It also has series, collections, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
 
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.6.0 (2026-12-24)
+- Find comics by character, team, story arc, language, years and your own Calibre columns, and save filters under a name.
+- Reading history: what you read, day by day and for each title.
+- Three more looks, one for light mode and one for dark mode if you like, or make your own from four colors.
+- The look, how comics open, and how books look are the same on all your devices. A device can keep its own.
+- Keep a view for one series.
+- The first scan after the update takes longer than usual, as it reads the details of every file again.
+
 ### 1.5.0 (2026-12-24)
 - Read your library in other apps, such as KOReader: an OPDS catalog, and KOReader keeps your place here and there. Each app uses a key from Settings, Account.
 - A REST API for your own scripts.
