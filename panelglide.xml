@@ -22,7 +22,7 @@
   <Project>https://github.com/rgathub/panelglide</Project>
   <ReadMe>https://github.com/rgathub/panelglide#unraid</ReadMe>
   <License>MIT</License>
-  <Overview>PanelGlide is a comic reader for your browser that moves from panel to panel, on a computer or a phone. It reads comics in CBZ, CBR and EPUB files, and never writes into them. Only when you, the admin, delete a title do its files move to a trash, which is emptied after 30 days. EPUB books open as text, in a reader of their own.
+  <Overview>PanelGlide is a comic reader for your browser that moves from panel to panel, on a computer or a phone. It reads comics in CBZ, CBR and EPUB files, and never writes into them. When you, the admin, delete a title, its files go to a trash and are deleted for good after 30 days, or sooner if you empty it. A supporting file, such as a cover, that you delete in Edit details is gone at once. EPUB books open as text, in a reader of their own.
 
 Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
 
