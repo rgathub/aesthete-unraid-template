@@ -34,9 +34,9 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
 ### 1.5.0 (2026-12-24)
 - Read your library in other apps, such as KOReader: an OPDS catalog, and KOReader keeps your place here and there. Each app uses a key from Settings, Account.
 - A REST API for your own scripts.
-- Scroll: the pages of a comic below each other. Comic strips open this way by themselves.
-- More pages are split into panels, and one slider for each library sets how sure the panel finder must be. Comics done before 1.4.0 follow it after one Rescan in Settings, Panel finder.
-- Users you allow can find the panels of a single comic again.
+- Scroll: the pages of a comic below each other. Comic strips open this way by themselves, except on an upright phone.
+- More pages are split into panels, and one slider for each library sets how sure the panel finder must be. Comics done before 1.4.0 follow it after one Rescan in Settings, Panel finder. Those done with 1.4.0 gain the better splitting with Find panels again on their page.
+- Users you allow to fix panels can now also find the panels of a single comic, or find them again.
 
 ### 1.4.0 (2026-12-24)
 - Find the panels of a single comic, or find them again.
