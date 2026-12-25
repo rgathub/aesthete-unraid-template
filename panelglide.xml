@@ -34,8 +34,8 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
 ### 1.6.0 (2026-12-24)
 - Find comics by character, team, story arc, language, years and your own Calibre columns, and save filters under a name.
 - Reading history: what you read, day by day and for each title.
-- Three more looks, one for light mode and one for dark mode if you like, or make your own from four colors.
-- The look, how comics open, and how books look are the same on all your devices. A device can keep its own.
+- Three more looks. Choose one for light mode and one for dark mode if you like, or make your own from four colors.
+- The look, how comics open, and how books look are the same on all your devices. A device that was set up differently keeps its own, until you change that in Settings, Reading.
 - Keep a view for one series.
 - The first scan after the update takes longer than usual, as it reads the details of every file again.
 
