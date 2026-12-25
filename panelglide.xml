@@ -26,11 +26,15 @@
 
 Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
 
-It also has series, reading lists, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
+It also has series, reading lists, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks and languages, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
 
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.9.1 (2026-12-25)
+- PanelGlide is in German, French, Spanish and Hindi. It opens in the language of your browser, and Settings, Reading has the choice. A machine made these translations, so corrections are welcome.
+- Add any other language, or change a translation, with one file in Settings, Languages.
+
 ### 1.8.0 (2026-12-25)
 - Delete any title, as the admin. Its files go to a trash, can be put back, and are deleted for good after 30 days. The comics folder must be Read/Write for this.
 - Settings, Check-up finds titles that are there twice, files that are gone or broken, missing details, and names that are spelled in different ways.
