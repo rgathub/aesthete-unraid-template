@@ -31,6 +31,12 @@ It also has series, collections, bookmarks, star ratings, reading offline (over 
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.7.0 (2026-12-25)
+- Select a word in an English book for its meaning. The dictionary is part of the app.
+- Authors can have a photo and a short text, written by you or looked up in Wikipedia and Open Library. The look-up is off until you turn it on in Settings, Match.
+- After 30 days away, a comic or a book asks whether to go on or start over.
+- In the reader: brightness, trimmed white margins, reading without saving your place, and keys for the first and last page.
+
 ### 1.6.0 (2026-12-24)
 - Find comics by character, team, story arc, language, years and your own Calibre columns, and save filters under a name.
 - Reading history: what you read, day by day and for each title.
