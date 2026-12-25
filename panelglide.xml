@@ -31,6 +31,14 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.10.0 (2026-12-25)
+- Rescan without panels, in Settings, Libraries: takes in new and changed files and their details, and leaves finding the panels of those comics until you ask for it.
+- While the panels of a comic are being found, the reader says how far it is.
+- One file with an odd name no longer stops the scan of its library.
+- A comic kept on a device stays readable while its file is missing on the server.
+- Behind a reverse proxy, put its address in the new field Reverse proxy, so that someone who guesses passwords does not keep everyone else from signing in.
+- More fixes from a review of the whole app, and a smaller Intel image.
+
 ### 1.9.1 (2026-12-25)
 - PanelGlide is in German, French, Spanish and Hindi. It opens in the language of your browser, and Settings, Reading has the choice. A machine made these translations, so corrections are welcome.
 - Add any other language, or change a translation, with one file in Settings, Languages.
@@ -108,6 +116,7 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
   <Config Name="Panel finder device" Target="PANELGLIDE_DEVICE" Default="auto|nvidia|intel|cpu" Mode="" Description="What finds the panels. auto uses the GPU if there is one." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
   <Config Name="CPU threads" Target="PANELGLIDE_THREADS" Default="4" Mode="" Description="CPU threads for finding panels." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
   <Config Name="Page cache in GB" Target="PANELGLIDE_CACHE_GB" Default="5" Mode="" Description="Limit for resized pages kept in the data folder." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
+  <Config Name="Reverse proxy" Target="PANELGLIDE_PROXY" Default="" Mode="" Description="Optional, only behind a reverse proxy: its address as the container sees it, or a network such as 172.18.0.0/16. Then someone who guesses passwords cannot keep everyone else from signing in." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Google Books key" Target="PANELGLIDE_GOOGLE_KEY" Default="" Mode="" Description="Optional, for looking up details with Match: your free Google Books API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Comic Vine key" Target="PANELGLIDE_COMICVINE_KEY" Default="" Mode="" Description="Optional, for looking up details with Match: your free Comic Vine API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Metron user" Target="PANELGLIDE_METRON_USER" Default="" Mode="" Description="Optional, for looking up details with Match: the name of your free Metron account." Type="Variable" Display="advanced" Required="false" Mask="false"/>
