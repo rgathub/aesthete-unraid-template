@@ -22,15 +22,24 @@
   <Project>https://github.com/rgathub/panelglide</Project>
   <ReadMe>https://github.com/rgathub/panelglide#unraid</ReadMe>
   <License>MIT</License>
-  <Overview>PanelGlide is a comic reader for your browser that moves from panel to panel, on a computer or a phone. It reads comics in CBZ, CBR and EPUB files, and never changes them. EPUB books open as text, in a reader of their own.
+  <Overview>PanelGlide is a comic reader for your browser that moves from panel to panel, on a computer or a phone. It reads comics in CBZ, CBR and EPUB files, and never writes into them. Only when you, the admin, delete a title do its files move to a trash, which is emptied after 30 days. EPUB books open as text, in a reader of their own.
 
 Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
 
-It also has series, collections, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
+It also has series, reading lists, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
 
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.8.0 (2026-12-25)
+- Delete any title, as the admin. Its files go to a trash, can be put back, and are deleted for good after 30 days. The comics folder must be Read/Write for this.
+- Settings, Check-up finds titles that are there twice, files that are gone or broken, missing details, and names that are spelled in different ways.
+- Collections are reading lists: read on from one title to the next, share them with other users, and bring or save lists as .cbl files.
+- Look up missing details for many titles at once. Nothing is saved until you accept it.
+- Settings, Names changes the name of an author, a series or a publisher in all titles.
+- Take things along: a copy of a title with its details in it, the details of a whole library, your highlights and notes, and a list for a spreadsheet.
+- More like this, on a title's page.
+
 ### 1.7.0 (2026-12-25)
 - Select a word in an English book for its meaning. The dictionary is part of the app.
 - Authors can have a photo and a short text, written by you or looked up in Wikipedia and Open Library. The look-up is off until you turn it on in Settings, Match.
@@ -89,7 +98,7 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
   <ExtraParams>--user 99:100 --restart=unless-stopped</ExtraParams>
   <PostArgs/>
   <Config Name="Web page port" Target="8080" Default="8084" Mode="tcp" Description="Port for the reader's web page." Type="Port" Display="always" Required="true" Mask="false">8084</Config>
-  <Config Name="Comics folder" Target="/comics" Default="" Mode="ro" Description="Share with your comics, such as /mnt/user/media/comics. Put them in folders in it: each folder can be a library. Set the access mode to Read/Write to upload comics from the browser." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Comics folder" Target="/comics" Default="" Mode="ro" Description="Share with your comics, such as /mnt/user/media/comics. Put them in folders in it: each folder can be a library. Set the access mode to Read/Write to upload or delete comics from the browser. With Read Only, no file in it can change." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/panelglide" Mode="rw" Description="The database, panels and page cache. Keep it on a pool such as cache, not on the array. The two panel models go in a folder named models in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/panelglide</Config>
   <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="Panel finder device" Target="PANELGLIDE_DEVICE" Default="auto|nvidia|intel|cpu" Mode="" Description="What finds the panels. auto uses the GPU if there is one." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
