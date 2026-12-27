@@ -31,6 +31,12 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.10.1 (2026-12-27)
+- The library has menus for what is shown and in which order, with filters in groups such as Genre, Author and Year.
+- Tags from Calibre and from your files are kept as tags. They were shown as genres before. They still never decide what a user sees: only the tags you give in PanelGlide do.
+- A library that waits for its scan says so.
+- The update changes the database, and saves a copy of it first. With many titles, the first scan after it takes a few minutes longer.
+
 ### 1.10.0 (2026-12-25)
 - Rescan without panels, in Settings, Libraries: takes in new and changed files and their details, and leaves finding the panels of those comics until you ask for it.
 - While the panels of a comic are being found, the reader says how far it is.
