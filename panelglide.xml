@@ -31,6 +31,11 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.10.3 (2026-12-27)
+- The note of a new bookmark no longer gets lost when the server is busy.
+- Behind a reverse proxy that answers "not found" while PanelGlide is stopped, comics kept on a device are no longer removed from it, and an upload goes on where it was.
+- When the connection hangs while you read a title that is not kept on the device, the reader says that your place is not saved yet, and tries again.
+
 ### 1.10.2 (2026-12-27)
 - Genres that differ only in capitals, such as Manga and manga, count as one, and so do tags. Choosing one in the library finds them all. Your files keep their own spelling.
 
