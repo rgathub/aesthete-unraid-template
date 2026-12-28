@@ -24,6 +24,11 @@
 Open the WebUI to watch in a browser, or play http://[server]:8080/live.m3u8 in VLC or mpv.[br][br]
 GPU encoding: choose Intel or AMD, or NVIDIA (Nvidia Driver plugin), when you install. With CPU only it encodes in software, which is best-effort.</Overview>
   <Changes>
+### 0.7.0 (2026-12-27)
+- New Password field: the show is then found only at an address with the password in it, such as http://[server]:8080/my-password/. Every other address, including the WebUI button, answers "not found". Leave it empty to keep things as they are.
+- Update aesthete before you set a password: older versions ignore it and leave the show open to everyone. Afterwards, check that http://[server]:8080/ answers "not found".
+- If the field is missing: edit the container, choose Add another Path, Port, Variable, Label or Device, then Variable, with the key PASSWORD and your password as the value.
+
 ### 0.6.3 (2026-12-24)
 - Stopping, restarting or updating the container no longer waits for a timeout: aesthete now stops as soon as Unraid asks it to.
 
@@ -55,6 +60,7 @@ GPU encoding: choose Intel or AMD, or NVIDIA (Nvidia Driver plugin), when you in
   <Config Name="Sort order" Target="SORT" Default="name|mtime|none" Mode="" Description="Order when not shuffling: name (natural, 2 before 10), mtime or none." Type="Variable" Display="always" Required="false" Mask="false">name</Config>
   <Config Name="Mute" Target="MUTE" Default="0|1" Mode="" Description="1 replaces all sound with silence." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
   <Config Name="Caption" Target="CAPTION" Default="" Mode="" Description="Optional caption burned into the picture. Codes: %n file name, %f full path, %u position, %l item count, %w/%h size, %% a percent sign. Example: %n (%u/%l)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Password" Target="PASSWORD" Default="" Mode="" Description="Optional. Needs aesthete 0.7.0 or later; older versions ignore it and leave the show open. 8 to 128 letters, digits, _ or -, case-sensitive; with anything else aesthete does not start. The show is then only at http://[server]:8080/PASSWORD/ in a browser, or http://[server]:8080/PASSWORD/live.m3u8 in VLC or mpv, with your password in place of PASSWORD. The WebUI button then shows not found. The connection is not encrypted, so do not open the port to the internet." Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="Encoder" Target="ENCODER" Default="auto|vaapi|nvenc|software" Mode="" Description="auto tries integrated Intel/AMD graphics, then NVIDIA, then a dedicated Intel/AMD card, then software." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
   <Config Name="GPU selection" Target="GPU" Default="" Mode="" Description="Pin one GPU: a render node such as /dev/dri/renderD129 (Intel/AMD) or an index such as 1 (NVIDIA). Empty picks automatically." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Resolution" Target="RESOLUTION" Default="1920x1080" Mode="" Description="Output size WIDTHxHEIGHT, both even." Type="Variable" Display="advanced" Required="false" Mask="false">1920x1080</Config>
