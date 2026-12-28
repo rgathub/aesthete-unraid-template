@@ -31,6 +31,12 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.10.5 (2026-12-27)
+- Under Settings, Users, the admin can allow a user to see scan progress. They get a page Scan progress, also on a phone, for the libraries they see. They can start or change nothing there. It is off at first.
+- Settings, Panel finder no longer says "Waiting" for a library while its panels are being found.
+- The arrow of the library box at the top is no longer at the very edge on phones.
+- The update changes the database, and saves a copy of it first. The first scan after it reads the details of every title once more, so it takes longer.
+
 ### 1.10.4 (2026-12-27)
 - Large libraries are quicker: most scans read only the titles that are new or changed, and Home loads faster.
 - The first scan after this update, and after each later one, reads the details of every title once, so it takes longer.
