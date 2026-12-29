@@ -2,16 +2,32 @@
 <Container version="2">
   <Name>panelglide</Name>
   <Repository>ghcr.io/rgathub/panelglide:latest</Repository>
-  <DefaultTagDescription>CPU only. Works on every server</DefaultTagDescription>
+  <DefaultTagDescription>With the panel model. CPU only, works on every server</DefaultTagDescription>
   <Branch>
     <Tag>intel</Tag>
-    <TagDescription>Intel GPU, to find panels faster</TagDescription>
+    <TagDescription>With the panel model. Intel GPU, to find panels faster</TagDescription>
     <Repository>ghcr.io/rgathub/panelglide:latest</Repository>
     <ExtraParams>--user 99:100 --restart=unless-stopped --device=/dev/dri --group-add=18</ExtraParams>
   </Branch>
   <Branch>
     <Tag>cuda</Tag>
-    <TagDescription>NVIDIA GPU, to find panels faster. Needs the Nvidia Driver plugin</TagDescription>
+    <TagDescription>With the panel model. NVIDIA GPU, to find panels faster. Needs the Nvidia Driver plugin</TagDescription>
+    <ExtraParams>--user 99:100 --restart=unless-stopped --runtime=nvidia</ExtraParams>
+  </Branch>
+  <Branch>
+    <Tag>slim</Tag>
+    <TagDescription>Without a panel model: you download your own. CPU only</TagDescription>
+    <ExtraParams>--user 99:100 --restart=unless-stopped</ExtraParams>
+  </Branch>
+  <Branch>
+    <Tag>intel-slim</Tag>
+    <TagDescription>Without a panel model: you download your own. Intel GPU</TagDescription>
+    <Repository>ghcr.io/rgathub/panelglide:slim</Repository>
+    <ExtraParams>--user 99:100 --restart=unless-stopped --device=/dev/dri --group-add=18</ExtraParams>
+  </Branch>
+  <Branch>
+    <Tag>cuda-slim</Tag>
+    <TagDescription>Without a panel model: you download your own. NVIDIA GPU, needs the Nvidia Driver plugin</TagDescription>
     <ExtraParams>--user 99:100 --restart=unless-stopped --runtime=nvidia</ExtraParams>
   </Branch>
   <Registry>https://github.com/rgathub/panelglide/pkgs/container/panelglide</Registry>
@@ -24,13 +40,22 @@
   <License>MIT</License>
   <Overview>PanelGlide is a comic reader for your browser that moves from panel to panel, on a computer or a phone. It reads comics in CBZ, CBR and EPUB files, and never writes into them. When you, the admin, delete a title, its files go to a trash and are deleted for good after 30 days, or sooner if you empty it. A supporting file, such as a cover, that you delete in Edit details is gone at once. EPUB books open as text, in a reader of their own.
 
-Before you start: finding panels needs two model files that you download yourself, because their licenses do not allow them to be included. Without them, PanelGlide shows full pages. See Read Me First.
+It finds the panels with its own model, which comes with the app, so there is nothing to download. Switch it on for each library under Settings, Panel finder. If you prefer the models Inkwell and Koharu, you can download them yourself and choose them there. The versions whose name ends in slim come without a model. See Read Me First.
 
 It also has series, reading lists, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks and languages, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
 
-First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
-  <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
+First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.0.0 (2026-12-29)
+- PanelGlide's own panel model comes with the app, so there is nothing to download any more. Choose between it and Inkwell and Koharu under Settings, Panel finder. If you used those two, they stay chosen after the update. If you never had the models, switch on Find panels in new comics there.
+- When you install it, choose between versions with the panel model and slim ones without it, for the CPU, an Intel GPU or an NVIDIA GPU.
+- Other users can be admins too.
+- A new install prints the admin's first password in the container's log. What you have now stays as it is.
+- The API can do much more: it has what an app for a phone needs, and with an admin key a script or an AI agent can manage the library.
+- EPUBs that were left out, such as those that cannot be read, can be deleted.
+- Large libraries and Check-up open faster, and there are many security fixes.
+- The update changes the database, and saves a copy of it first. The first scan after it reads every title once, which can take half an hour with 20,000 titles.
+
 ### 1.10.6 (2026-12-29)
 - Fix panels has a button Add panel, to draw a panel that was missed. It works also where another panel covers the missed one.
 - The first scan after this update reads the details of every title once, so it takes longer.
@@ -139,7 +164,7 @@ First sign-in: admin, with the password panelglide. You choose a new one at once
   <PostArgs/>
   <Config Name="Web page port" Target="8080" Default="8084" Mode="tcp" Description="Port for the reader's web page." Type="Port" Display="always" Required="true" Mask="false">8084</Config>
   <Config Name="Comics folder" Target="/comics" Default="" Mode="ro" Description="Share with your comics, such as /mnt/user/media/comics. Put them in folders in it: each folder can be a library. Set the access mode to Read/Write to upload or delete comics from the browser. With Read Only, no file in it can change." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/panelglide" Mode="rw" Description="The database, panels and page cache. Keep it on a pool such as cache, not on the array. The two panel models go in a folder named models in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/panelglide</Config>
+  <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/panelglide" Mode="rw" Description="The database, panels and page cache. Keep it on a pool such as cache, not on the array. Panel models that you download yourself go in a folder named models in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/panelglide</Config>
   <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="Panel finder device" Target="PANELGLIDE_DEVICE" Default="auto|nvidia|intel|cpu" Mode="" Description="What finds the panels. auto uses the GPU if there is one." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
   <Config Name="CPU threads" Target="PANELGLIDE_THREADS" Default="4" Mode="" Description="CPU threads for finding panels." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
