@@ -31,6 +31,10 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 First sign-in: admin, with the password panelglide. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Requires>Two panel model files, which you download yourself. See Read Me First. Without them you can still read full pages.</Requires>
   <Changes>
+### 1.10.6 (2026-12-29)
+- Fix panels has a button Add panel, to draw a panel that was missed. It works also where another panel covers the missed one.
+- The first scan after this update reads the details of every title once, so it takes longer.
+
 ### 1.10.5 (2026-12-27)
 - Under Settings, Users, the admin can allow a user to see scan progress. They get a page Scan progress, also on a phone, for the libraries they see. They can start or change nothing there. It is off at first.
 - Settings, Panel finder no longer says "Waiting" for a library while its panels are being found.
