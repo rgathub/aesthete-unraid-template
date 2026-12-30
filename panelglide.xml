@@ -46,6 +46,11 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.1.1 (2026-12-30)
+- A book with many tiny pictures, such as lines and dots in its text, is no longer taken for a comic. For one that is there already, press "This is a book" in Edit details. Apps with an admin key can say so through the API.
+- The name of a new user cannot have spaces. Who has one in their name keeps it, and signs in as before.
+- Names of tags, collections, libraries, saved filters and keys have one space between words, and cannot be empty or invisible.
+
 ### 2.1.0 (2026-12-30)
 - Auto-read, for comics: press the play button in the reader's controls, or P, and the panels or pages go on by themselves. Its speed is in the reader's menu, and a tap pauses it.
 - How dark it is around the panel can be set in the reader's menu, from 0 to 100%.
