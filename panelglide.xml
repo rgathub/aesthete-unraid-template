@@ -46,6 +46,16 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.1.0 (2026-12-30)
+- Auto-read, for comics: press the play button in the reader's controls, or P, and the panels or pages go on by themselves. Its speed is in the reader's menu, and a tap pauses it.
+- How dark it is around the panel can be set in the reader's menu, from 0 to 100%.
+- Settings, Activity shows admins who changed what in the last 90 days, also what an app did with a key, and wrong passwords. What people read is not in it.
+- A column of Calibre that you have no use for can be ignored, in Settings, Libraries.
+- Edit details, Match says where the details of a title were looked up the last time, and when.
+- The container's log has a time and a level on every line. The new setting Log level chooses how much it says.
+- The images are smaller, those for an NVIDIA GPU by about 230 MB to download.
+- The update changes the database, and saves a copy of it first. The first scan after it reads every title once, so it takes longer.
+
 ### 2.0.2 (2026-12-29)
 - Settings, Panel finder: Rescan says "Scanning", "Waiting" or "Finding panels" until a library is done. Before, it could be pressed again as soon as the files were looked through, as if nothing had been asked.
 - A key pressed the moment the reader or the next comic opens is no longer lost, and "Do not save this time" counts for it.
@@ -174,6 +184,7 @@ First sign-in: admin, with the password that is in the container's log: click it
   <Config Name="Panel finder device" Target="PANELGLIDE_DEVICE" Default="auto|nvidia|intel|cpu" Mode="" Description="What finds the panels. auto uses the GPU if there is one." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
   <Config Name="CPU threads" Target="PANELGLIDE_THREADS" Default="4" Mode="" Description="CPU threads for finding panels." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
   <Config Name="Page cache in GB" Target="PANELGLIDE_CACHE_GB" Default="5" Mode="" Description="Limit for resized pages kept in the data folder." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
+  <Config Name="Log level" Target="PANELGLIDE_LOG_LEVEL" Default="info|debug|warning|error" Mode="" Description="How much the container's log says. warning leaves out what went well, such as each comic that is done." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
   <Config Name="Reverse proxy" Target="PANELGLIDE_PROXY" Default="" Mode="" Description="Optional, only behind a reverse proxy: its address as the container sees it. A network such as 172.18.0.0/16 works too, but then everything in it is trusted to say who is asking. With this set, someone who guesses passwords cannot keep everyone else from signing in." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Google Books key" Target="PANELGLIDE_GOOGLE_KEY" Default="" Mode="" Description="Optional, for looking up details with Match: your free Google Books API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Comic Vine key" Target="PANELGLIDE_COMICVINE_KEY" Default="" Mode="" Description="Optional, for looking up details with Match: your free Comic Vine API key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
