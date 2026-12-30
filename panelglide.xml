@@ -46,6 +46,11 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.0.2 (2026-12-29)
+- Settings, Panel finder: Rescan says "Scanning", "Waiting" or "Finding panels" until a library is done. Before, it could be pressed again as soon as the files were looked through, as if nothing had been asked.
+- A key pressed the moment the reader or the next comic opens is no longer lost, and "Do not save this time" counts for it.
+- The sign-in form no longer comes back right after signing in, which could happen on a slow connection.
+
 ### 2.0.0 (2026-12-29)
 - PanelGlide's own panel model comes with the app, so there is nothing to download any more. Choose between it and Inkwell and Koharu under Settings, Panel finder. If you used those two, they stay chosen after the update. If you never had the models, switch on Find panels in new comics there.
 - When you install it, choose between versions with the panel model and slim ones without it, for the CPU, an Intel GPU or an NVIDIA GPU.
