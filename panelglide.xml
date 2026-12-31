@@ -46,6 +46,9 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.1.2 (2026-12-30)
+- Panels can go from one PanelGlide to another, with what was corrected by hand: export them in Settings, Libraries, or for one comic in Edit details, Files, and import them on the other one. Comics are recognized by their pages, and you see what is imported before anything is saved.
+
 ### 2.1.1 (2026-12-30)
 - A book with many tiny pictures, such as lines and dots in its text, is no longer taken for a comic. For one that is there already, press "This is a book" in Edit details. Apps with an admin key can say so through the API.
 - The name of a new user cannot have spaces. Who has one in their name keeps it, and signs in as before.
