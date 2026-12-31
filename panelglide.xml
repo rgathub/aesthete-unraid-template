@@ -46,6 +46,13 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.1.3 (2026-12-31)
+- Many security fixes, after a check of the whole app. One user or one file can no longer keep the server busy for everyone, and one place that guesses passwords no longer keeps the others from signing in.
+- When much is asked at once, some of it waits a moment, and may be told that the server is busy.
+- Importing panels from another PanelGlide can take over the reading direction too.
+- When the reading direction of a comic is changed, pages that were corrected by hand follow it, except those with an order of their own.
+- The container can run locked down, with a read-only system and no system rights. This template does not switch that on: to have it, add --read-only --tmpfs /tmp:size=256m --cap-drop=ALL --security-opt=no-new-privileges to Extra Parameters.
+
 ### 2.1.2 (2026-12-30)
 - Panels can go from one PanelGlide to another, with what was corrected by hand: export them in Settings, Libraries, or for one comic in Edit details, Files, and import them on the other one. Comics are recognized by their pages, and you see what is imported before anything is saved.
 
