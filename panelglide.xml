@@ -46,6 +46,10 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.2.2 (2027-01-01)
+- Finding columns in magazines is about twice as fast with a GPU, and finding panels gains too: the next pages are unpacked while the model looks at one. It takes more memory meanwhile: about 200 MB with ordinary pages, and up to about 1 GB with very large ones.
+- A button for full screen in the reader of comics and the one of books, and the F key for it. On a narrow screen it is under ⋮. An iPhone cannot do it.
+
 ### 2.2.1 (2027-01-01)
 - While panels or columns are found, the page of a title shows how far that is right under the buttons, with a bar.
 - A comic that you open, or add, while columns are found in a magazine no longer waits for the whole magazine. That one goes on afterwards.
@@ -216,7 +220,7 @@ First sign-in: admin, with the password that is in the container's log: click it
   <Config Name="Data folder" Target="/data" Default="/mnt/user/appdata/panelglide" Mode="rw" Description="The database, panels and page cache. Keep it on a pool such as cache, not on the array. Panel models that you download yourself go in a folder named models in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/panelglide</Config>
   <Config Name="NVIDIA visible devices" Target="NVIDIA_VISIBLE_DEVICES" Default="all" Mode="" Description="NVIDIA only: all, or the GPU UUID shown by the Nvidia Driver plugin." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
   <Config Name="Panel finder device" Target="PANELGLIDE_DEVICE" Default="auto|nvidia|intel|cpu" Mode="" Description="What finds the panels. auto uses the GPU if there is one." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
-  <Config Name="CPU threads" Target="PANELGLIDE_THREADS" Default="4" Mode="" Description="CPU threads for finding panels." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="CPU threads" Target="PANELGLIDE_THREADS" Default="4" Mode="" Description="CPU threads for finding panels and columns, and how many pages are made ready ahead, up to 4. Fewer take less memory. 0 uses all cores, and makes 4 pages ready." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
   <Config Name="Page cache in GB" Target="PANELGLIDE_CACHE_GB" Default="5" Mode="" Description="Limit for resized pages kept in the data folder." Type="Variable" Display="advanced" Required="false" Mask="false">5</Config>
   <Config Name="Log level" Target="PANELGLIDE_LOG_LEVEL" Default="info|debug|warning|error" Mode="" Description="How much the container's log says. warning leaves out what went well, such as each comic that is done." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
   <Config Name="Reverse proxy" Target="PANELGLIDE_PROXY" Default="" Mode="" Description="Optional, only behind a reverse proxy: its address as the container sees it. A network such as 172.18.0.0/16 works too, but then everything in it is trusted to say who is asking. With this set, someone who guesses passwords cannot keep everyone else from signing in." Type="Variable" Display="advanced" Required="false" Mask="false"/>
