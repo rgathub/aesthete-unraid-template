@@ -46,6 +46,11 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.1.4 (2027-01-01)
+- A CBZ or CBR can be a magazine. No panels are looked for in it, and it opens in a view of its own, Page width: the page is as wide as the screen, up to a width that is good to read, and each step goes down by nearly a screen. On a phone, a zoom by hand stays from page to page there.
+- To make a title a magazine, choose it in Edit details, or for many at once with Select, then Kind. The library has a filter for magazines.
+- The update changes the database, and saves a copy of it first. The first scan after it reads every title once, so it takes longer.
+
 ### 2.1.3 (2026-12-31)
 - Many security fixes, after a check of the whole app. One user or one file can no longer keep the server busy for everyone, and one place that guesses passwords no longer keeps the others from signing in.
 - When much is asked at once, some of it waits a moment, and may be told that the server is busy.
