@@ -46,6 +46,12 @@ It also has series, reading lists, bookmarks, star ratings, reading offline (ove
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.2.0 (2027-01-01)
+- Columns, a view for magazines: it goes down one column after the other, in the order they are read, and from panel to panel on comic pages. It needs a model that is not in the app: download it, 137 MB, in Settings, Panel finder, and switch on finding columns for each library there, or press Find columns on the page of one magazine.
+- You can choose how large a page may be, in Settings, Libraries, Very large pages: 100 megapixels as before, or up to 10,000. This is for books that were scanned at a very high resolution. Each megapixel takes 7 to 12 MB of memory while a page is opened, so choose what your server can spare. Then press Find panels again, or Find columns again for a magazine, on the page of such a title.
+- The page of a title says how many of its pages could not be read.
+- The update changes the database, and saves a copy of it first.
+
 ### 2.1.5 (2027-01-01)
 - Reading offline: what was read and marked before version 2.0, and still waits on a device, is sent once and as the right user. Reading time could be counted twice with two tabs open, or get lost, and bookmarks and places could, in rare cases, go to another user of the same device.
 
