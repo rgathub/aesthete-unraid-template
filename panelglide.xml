@@ -46,6 +46,11 @@ It also has series, collections that fill themselves, reading lists, bookmarks, 
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.4.0 (2027-01-02)
+- More on a cover has Go to its page, which leads to the page of the title, also from Continue reading, where the cover opens the reader.
+- The Collections page always offers more collections at its end, made with one click. What you have already is left out.
+- The version in the menu opens what is new in it on panelglide.dev, instead of GitHub.
+
 ### 2.3.0 (2027-01-02)
 - The first start changes the database, and keeps a copy of it as it was in the data folder: panelglide-before-v46.db.
 - Collections can fill themselves, such as with all romance novels or all comics of a publisher, also with titles that come later. Make one on the Collections page, where some are offered with one click, or with Save as collection in the library. Your saved filters are such collections now.
