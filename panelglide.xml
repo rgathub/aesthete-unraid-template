@@ -42,10 +42,18 @@
 
 It finds the panels with its own model, which comes with the app, so there is nothing to download. Switch it on for each library under Settings, Panel finder. If you prefer the models Inkwell and Koharu, you can download them yourself and choose them there. The versions whose name ends in slim come without a model. See Read Me First.
 
-It also has series, reading lists, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks and languages, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
+It also has series, collections that fill themselves, reading lists, bookmarks, star ratings, reading offline (over https), reading stats and history, several looks and languages, and several users who see only what you allow by tag and age rating. Other apps, such as KOReader, can open your library over OPDS.
 
 First sign-in: admin, with the password that is in the container's log: click its icon, then Logs. You choose a new one at once. Then add your libraries under Settings, Libraries: each folder in your comics folder can be one.</Overview>
   <Changes>
+### 2.3.0 (2027-01-02)
+- The first start changes the database, and keeps a copy of it as it was in the data folder: panelglide-before-v46.db.
+- Collections can fill themselves, such as with all romance novels or all comics of a publisher, also with titles that come later. Make one on the Collections page, where some are offered with one click, or with Save as collection in the library. Your saved filters are such collections now.
+- Each collection has titles of one library. One with titles of several becomes one for each: the one with the most titles keeps its name.
+- The buttons on covers (Read, Edit details, More and the tick to select) are in every view now, also on series, authors and collections.
+- Check-up lists pages that could not be read, and magazines whose columns could not be found.
+- For apps that use the API: a collection takes only comics of its library, and refuses others with 409.
+
 ### 2.2.2 (2027-01-01)
 - Finding columns in magazines is about twice as fast with a GPU, and finding panels gains too: the next pages are unpacked while the model looks at one. It takes more memory meanwhile: about 200 MB with ordinary pages, and up to about 1 GB with very large ones.
 - A button for full screen in the reader of comics and the one of books, and the F key for it. On a narrow screen it is under ⋮. An iPhone cannot do it.
